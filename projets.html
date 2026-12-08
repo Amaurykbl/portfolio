@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ePortfolio · Projets · Amaury Koebel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="id">Dossier&nbsp;·&nbsp;BUT&nbsp;R&amp;T</span>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="competences.html">Compétences</a>
+      <a href="projets.html" class="active">Projets</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">02</span><h2>Projets &amp; SAÉ</h2></div>
+    <p class="lead reveal">
+      Mes réalisations majeures en BUT Réseaux &amp; Télécommunications : le système distribué
+      <strong>ctOS (SAÉ 3.02)</strong> développé en 2<sup>e</sup> année et l'application web
+      <strong>Ludothèque Django (SAÉ 2.03)</strong> développée en 1<sup>re</sup> année.
+    </p>
+
+    <div class="index reveal">
+      <a class="row" href="#ctos">
+        <span class="n">01</span>
+        <span class="main">
+          <h3>ctOS — Système distribué de gestion du trafic et priorisation d'urgence</h3>
+          <p>Architecture client/serveur TCP/JSON sur deux VM Debian 12, base SQLite3 distante, console opérateur PyQt6, suivi GPS Leaflet et carrefour connecté.</p>
+          <span class="techs">
+            <span class="tech">Python 3</span><span class="tech">Sockets TCP / JSON</span>
+            <span class="tech">PyQt6 / WebEngine</span><span class="tech">SQLite3</span>
+            <span class="tech">Debian 12</span><span class="tech">GitHub</span>
+          </span>
+        </span>
+        <span class="src">SAÉ 3.02 · UE1 / UE2 / UE3</span>
+      </a>
+
+      <a class="row" href="#ludotheque">
+        <span class="n">02</span>
+        <span class="main">
+          <h3>Ludothèque — application web Django</h3>
+          <p>Gestion d'une ludothèque : catalogue, avis notés, statistiques par type de joueur, import de jeux par CSV.</p>
+          <span class="techs">
+            <span class="tech">Django</span><span class="tech">Python</span>
+            <span class="tech">SQLite</span><span class="tech">HTML / CSS</span>
+            <span class="tech">Git</span>
+          </span>
+        </span>
+        <span class="src">SAÉ 2.03 · UE3</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PROJET 01 : SAÉ 3.02 ctOS ==================== -->
+<section id="ctos">
+  <div class="wrap">
+    <article class="project reveal">
+      <div class="project-head">
+        <div>
+          <div class="tagcat">SAÉ 3.02 · UE1 / UE2 / UE3 — Architecture distribuée &amp; développement</div>
+          <h3>ctOS — Gestion centralisée des urgences et carrefour connecté</h3>
+        </div>
+        <div class="stamp">Python · TCP/JSON · PyQt6 · SQLite3</div>
+      </div>
+      <div class="project-body">
+
+        <!-- 1. CONTEXTE -->
+        <div class="subhead-x"><span class="no">01</span>&nbsp;Contexte &amp; situation professionnelle</div>
+        <p class="prose">
+          La <strong>SAÉ 3.02</strong> consistait à concevoir et déployer en binôme (avec Ayoub Kachouche)
+          une maquette fonctionnelle du système <strong>ctOS</strong> capable de réduire le temps
+          d'intervention des véhicules de secours. L'architecture repose sur un déploiement réparti
+          entre <strong>deux machines virtuelles Debian 12</strong> : une <code>vm_serveur</code>
+          exécutant en arrière-plan le serveur TCP multithread et l'unique base de données
+          <strong>SQLite3</strong>, et une <code>vm_client</code> hébergeant la console opérateur
+          <strong>PyQt6</strong>, le terminal GPS embarqué du véhicule et la simulation 2D du carrefour
+          connecté.
+        </p>
+
+        <div class="shots">
+          <figure>
+            <img src="capture-ctos.png" alt="Console opérateur PyQt6 ctOS — gestion centralisée des incidents et base de données distante">
+            <figcaption>Console opérateur ctOS — administration distante des tables SQLite3 (incidents &amp; interventions) depuis la VM cliente</figcaption>
+          </figure>
+        </div>
+
+        <!-- 2. MA CONTRIBUTION -->
+        <div class="subhead-x"><span class="no">02</span>&nbsp;Ce que j'ai réalisé personnellement</div>
+        <ol class="tasks">
+          <li><span><b>Audit du cahier des charges &amp; gestion de projet.</b> Questionnement initial du commanditaire pour cadrer le périmètre de la maquette, mise en place de l'espace Notion (Gantt, tâches) et rédaction des comptes rendus hebdomadaires.</span></li>
+          <li><span><b>Architecture serveur TCP multithread &amp; protocole JSON.</b> Développement de <code>ServeurCTOS</code> (port 5555) gérant chaque client dans un thread démon dédié, reconstituant les trames JSON délimitées par <code>\n</code> et diffusant en temps réel les événements push (<code>GO_VEHICULE</code>, <code>URGENCE</code>, <code>BDD_UPDATED</code>).</span></li>
+          <li><span><b>Administration SQLite3 &amp; accès distant aux données.</b> Conception du schéma relationnel (tables <code>incidents</code> et <code>interventions</code> avec clé étrangère), sécurisation de la concurrence (<code>timeout=10</code>, <code>PRAGMA foreign_keys = ON</code>) et exposition CRUD complète via <code>GestionBDD</code>.</span></li>
+          <li><span><b>Client réseau asynchrone &amp; interfaces PyQt6 / Leaflet.</b> Implémentation de <code>ClientReseau</code> (<code>QThread</code> + <code>pyqtSignal</code> avec reconnexion automatique), de la scène 2D du carrefour et du suivi GPS véhicule sur carte OpenStreetMap/Leaflet (<code>QWebEngineView</code>).</span></li>
+          <li><span><b>Déploiement Linux Debian 12.</b> Configuration réseau des deux VM, création des scripts d'installation automatisés (<code>install.sh</code>) et résolution des problèmes de dépendances Qt/XCB sous Debian.</span></li>
+        </ol>
+
+        <!-- 3. PREUVES & AC VALIDES -->
+        <div class="subhead-x"><span class="no">03</span>&nbsp;Preuves &amp; apprentissages critiques validés</div>
+        <div class="evid">
+          <div class="e">
+            <div class="what"><b>Déploiement multi-VM &amp; coordination en binôme</b> : scripts <code>install.sh</code> serveur/client, gestion de projet sur Notion et comptes rendus réguliers.</div>
+            <div class="meta"><span class="ac-link">AC21.06 · Travail en équipe</span><span class="compo">UE1 · Administrer</span></div>
+          </div>
+          <div class="e">
+            <div class="what"><b>Questionnement du besoin &amp; priorisation MoSCoW</b> : clarification des exigences avec l'enseignant (maquette 2D, base relationnelle, interdiction de Pygame) et rédaction du Cahier des Charges.</div>
+            <div class="meta"><span class="ac-link">AC22.05 · Questionner un CdC RT</span><span class="compo">UE2 · Connecter</span></div>
+          </div>
+          <div class="e">
+            <div class="what"><b>Interface PyQt6 &amp; cartographie web embarquée</b> : vue carrefour 2D interactive et suivi GPS temps réel sur carte Leaflet via <code>QWebEngineView</code>.</div>
+            <div class="meta"><span class="ac-link">AC23.02 · Développement d'application</span><span class="compo">UE3 · Créer</span></div>
+          </div>
+          <div class="e">
+            <div class="what"><b>Protocole applicatif TCP / JSON temps réel</b> : communication client/serveur sur le port 5555 avec threads dédiés, <code>QThread</code> asynchrone et diffusion d'événements d'urgence.</div>
+            <div class="meta"><span class="ac-link">AC23.03 · Protocole réseau client/serveur</span><span class="compo">UE3 · Créer</span></div>
+          </div>
+          <div class="e">
+            <div class="what"><b>Administration SQLite3 &amp; requêtes distantes</b> : base centralisée sur la VM serveur, intégrité référentielle et opérations CRUD complètes (ajout, validation horodatée, édition, suppression) depuis le client.</div>
+            <div class="meta"><span class="ac-link">AC23.04 &amp; AC23.05 · Gestion &amp; accès données</span><span class="compo">UE3 · Créer</span></div>
+          </div>
+        </div>
+
+        <!-- 4. BILAN REFLEXIF -->
+        <div class="subhead-x"><span class="no">04</span>&nbsp;Bilan réflexif</div>
+        <p class="prose">
+          Cette SAÉ m'a confronté aux réalités d'une <strong>architecture logicielle répartie</strong> :
+          découpage des flux TCP par délimiteur <code>\n</code>, synchronisation entre threads réseau
+          et boucle graphique PyQt6, et gestion de la concurrence sur SQLite3. Le déploiement sur
+          deux machines virtuelles Debian 12 m'a également appris à anticiper les contraintes
+          système (permissions <code>root</code>, variables d'environnement graphiques XCB) en les
+          automatisant dès l'installation.
+        </p>
+        <div class="proof-links">
+          <a class="proof-link" href="competences.html#ue1-n2">→ Voir l'analyse réflexive détaillée dans Compétences</a>
+          <a class="proof-link" href="https://github.com/Amaurykbl" target="_blank" rel="noopener">⎘ Dépôt GitHub (Amaurykbl)</a>
+        </div>
+
+        <!-- 5. RESUME EN ANGLAIS -->
+        <div class="subhead-x"><span class="no">05</span>&nbsp;Summary (English)</div>
+        <div class="summary-en">
+          <div class="flag">Project summary · EN</div>
+          <p>
+            For our second-year project (SAÉ 3.02), my teammate and I designed and deployed
+            ctOS, a distributed emergency traffic-management system running across two Debian 12
+            virtual machines. The headless server VM hosts a multithreaded Python TCP server
+            (port 5555) and a centralized SQLite3 database storing incidents and dispatch logs.
+            The client VM runs a PyQt6 operator console, an ambulance GPS tracker powered by
+            Leaflet/OpenStreetMap inside QWebEngineView, and a 2D smart-intersection simulator
+            that automatically clears traffic lights upon emergency arrival. My work focused on
+            requirements analysis, the TCP/JSON network protocol, database administration, PyQt6
+            multithreading, and automated Linux deployment scripts.
+          </p>
+        </div>
+
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ==================== PROJET 02 : SAÉ 2.03 LUDOTHÈQUE ==================== -->
+<section id="ludotheque">
+  <div class="wrap">
+    <article class="project reveal">
+      <div class="project-head">
+        <div>
+          <div class="tagcat">SAÉ 2.03 · UE3 — Créer des outils informatiques</div>
+          <h3>Ludothèque — application web de gestion</h3>
+        </div>
+        <div class="stamp">Django · Python · SQLite</div>
+      </div>
+      <div class="project-body">
+
+        <!-- 1. CONTEXTE -->
+        <div class="subhead-x"><span class="no">01</span>&nbsp;Contexte du projet</div>
+        <p class="prose">
+          La SAÉ 2.03 consistait à <strong>concevoir et déployer une application web de
+          gestion d'une ludothèque</strong>. L'application devait permettre de consulter un
+          catalogue de jeux, de gérer six types de données (catégories, jeux, auteurs,
+          joueurs, commentaires, listes personnelles), de saisir de nouveaux usagers et leurs
+          avis notés, puis de manipuler ces données via une interface web. Le projet a été
+          mené <strong>en équipe</strong>, avec un dépôt Git partagé, sur une base
+          <strong>Django / Python / SQLite</strong>. Au-delà du CRUD, le sujet imposait des
+          traitements particuliers : moyennes des notes par type de joueur, mise en avant des
+          meilleurs et pires avis, et import de jeux par fichier. Ma mission portait sur ces
+          traitements statistiques et sur l'import par fichier.
+        </p>
+
+        <div class="shots">
+          <figure>
+            <img src="capture-accueil.png" alt="Page d'accueil de la ludothèque avec sélection aléatoire">
+            <figcaption>Accueil — catalogue et sélection aléatoire (« Reroll »)</figcaption>
+          </figure>
+          <figure>
+            <img src="capture-liste-jeux.png" alt="Liste des jeux : moyennes par type et commentaires marquants">
+            <figcaption>Liste des jeux — mes moyennes par type + meilleur/pire avis + import CSV</figcaption>
+          </figure>
+        </div>
+
+        <!-- 2. MA CONTRIBUTION -->
+        <div class="subhead-x"><span class="no">02</span>&nbsp;Ce que j'ai réalisé personnellement</div>
+        <ol class="tasks">
+          <li><span><b>Moyenne des notes par type de joueur.</b> Pour chaque jeu, calcul séparé de la moyenne des notes données par les particuliers et par les professionnels, à l'aide des fonctions d'agrégation de l'ORM Django (regroupement <code>values('joueur__type_joueur')</code> puis <code>annotate(Avg('note'))</code>).</span></li>
+          <li><span><b>Mise en avant des commentaires marquants.</b> Affichage, pour chaque jeu, du commentaire ayant la note la plus haute et de celui ayant la note la plus basse, en triant les avis (<code>order_by</code>) puis en sélectionnant le premier résultat (<code>first()</code>), avec gestion du cas « aucun commentaire ».</span></li>
+          <li><span><b>Import de jeux par fichier CSV.</b> Lecture du fichier ligne par ligne, création des jeux, et <b>création automatique de l'auteur</b> lorsqu'il n'existe pas encore (<code>get_or_create</code>). Le format attendu est décrit en préambule de la page de chargement.</span></li>
+          <li><span><b>Intégration dans le code de l'équipe.</b> Greffe de ces fonctionnalités dans les vues et gabarits existants de mes coéquipiers, sans casser leur architecture, après audit de leurs modèles (noms des champs, valeurs du type de joueur, choix de SQLite).</span></li>
+        </ol>
+
+        <!-- 3. PREUVES & COMPETENCES -->
+        <div class="subhead-x"><span class="no">03</span>&nbsp;Preuves &amp; compétences acquises</div>
+        <div class="evid">
+          <div class="e">
+            <div class="what"><b>Traduction d'un algorithme en requête ORM</b> : la moyenne par type de joueur est exprimée par un regroupement <code>values()</code> + <code>Avg()</code>, exécuté en SQL.</div>
+            <div class="meta"><span class="ac-link">AC0313 · algorithme</span><span class="compo">Outils de développement adaptés</span></div>
+          </div>
+          <div class="e">
+            <div class="what"><b>Calcul délégué à la base de données</b> plutôt qu'en Python : moins de mémoire, code plus court, gestion propre du cas sans avis (affichage « Pas de note »).</div>
+            <div class="meta"><span class="ac-link">AC0315 · données</span><span class="compo">Outils numériques à bon escient</span></div>
+          </div>
+          <div class="e">
+            <div class="what"><b>Tri et sélection des avis</b> : meilleur et pire commentaire via <code>order_by</code> + <code>first()</code>, avec un test évitant d'afficher deux fois le même avis.</div>
+            <div class="meta"><span class="ac-link">AC0312 · programme</span><span class="compo">À l'écoute du besoin</span></div>
+          </div>
+          <div class="e">
+            <div class="what"><b>Import CSV robuste</b> : vérification de l'extension et des colonnes, lecture ligne par ligne dans un <code>try/except</code>, création automatique de l'auteur via <code>get_or_create</code>.</div>
+            <div class="meta"><span class="ac-link">AC0315 · données</span><span class="compo">Intégrer la sécurité (validation)</span></div>
+          </div>
+          <div class="e">
+            <div class="what"><b>Documentation de la fonctionnalité</b> : le format du fichier CSV est décrit en préambule de la page d'import, avec un exemple.</div>
+            <div class="meta"><span class="ac-link">AC0314 · web</span><span class="compo">Documenter le travail réalisé</span></div>
+          </div>
+          <div class="e">
+            <div class="what"><b>Intégration collaborative</b> : ajout dans des vues et gabarits Django existants après audit du code de l'équipe, en conservant leur style.</div>
+            <div class="meta"><span class="ac-link">AC0316 · collaboratif</span><span class="compo">Outils numériques à bon escient</span></div>
+          </div>
+        </div>
+
+        <!-- 4. BILAN -->
+        <div class="subhead-x"><span class="no">04</span>&nbsp;Bilan &amp; recul</div>
+        <p class="prose">
+          Cette SAÉ m'a appris à <strong>reprendre un code que je n'avais pas écrit</strong> :
+          avant d'ajouter quoi que ce soit, j'ai dû auditer les modèles de mes coéquipiers
+          (noms des champs, valeurs du type de joueur, base SQLite) pour m'y adapter plutôt
+          que d'imposer mes propres conventions. J'ai aussi compris l'intérêt de
+          <strong>déléguer les calculs à la base de données</strong> via l'ORM au lieu de tout
+          faire en Python. Enfin, j'ai appris à <strong>m'intégrer dans un travail d'équipe
+          sans casser l'existant</strong>, en gardant le style de code et les gabarits déjà
+          en place.
+        </p>
+
+        <!-- 5. RESUME EN ANGLAIS -->
+        <div class="subhead-x"><span class="no">05</span>&nbsp;Summary (English)</div>
+        <div class="summary-en">
+          <div class="flag">Project summary · EN</div>
+          <p>
+            For our second-semester project (SAÉ 2.03), our team designed and deployed a web
+            application to manage a board-game library, built with Django, Python and SQLite.
+            The application lets users browse games, register, and post rated reviews. My
+            personal contribution focused on the data-analysis features and on bulk data
+            import. For each game, I computed the average rating broken down by player type
+            (individual vs. professional) using Django's ORM aggregation, and I highlighted
+            the highest- and lowest-rated reviews on each game's page. I also developed a CSV
+            import feature that creates new games and automatically creates their author when
+            it does not yet exist. This project strengthened my skills in algorithmic
+            thinking, database querying, web architecture and collaborative development.
+          </p>
+        </div>
+
+      </div>
+    </article>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="colophon">Dossier de compétences · Amaury Koebel · BUT Réseaux &amp; Télécommunications · 2025–2027</div>
+  </div>
+</footer>
+</body>
+</html>

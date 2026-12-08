@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ePortfolio · Compétences · Amaury Koebel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="id">Dossier&nbsp;·&nbsp;BUT&nbsp;R&amp;T</span>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="competences.html" class="active">Compétences</a>
+      <a href="projets.html">Projets</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">01</span><h2>Portfolio de Compétences</h2></div>
+    <p class="lead reveal">
+      Démarche réflexive et validation des Apprentissages Critiques (AC) du diplôme
+      <strong>BUT Réseaux &amp; Télécommunications</strong>. Chaque fiche de 2<sup>e</sup> année
+      est structurée selon la matrice officielle en quatre volets autour de la
+      <strong>SAÉ 3.02 (système distribué ctOS)</strong>, suivie de mes acquis de 1<sup>re</sup> année.
+    </p>
+
+    <div class="section-divider reveal">
+      <h3>Niveau 2 (2026–2027) — SAÉ 3.02 · Système distribué ctOS</h3>
+      <span>UE1 · UE2 · UE3 · Matrice réflexive</span>
+    </div>
+
+    <!-- ============ UE1 NIVEAU 2 — Administrer ============ -->
+    <article class="fiche reveal" id="ue1-n2">
+      <div class="fiche-head">
+        <div class="fiche-num">01</div>
+        <div class="fiche-titles">
+          <div class="verb">Compétence · UE1 · Niveau 2</div>
+          <h3>Administrer les réseaux et l'Internet</h3>
+        </div>
+        <div class="niveau">Niveau 2<br>En cours · SAÉ 3.02</div>
+      </div>
+      <div class="fiche-body">
+
+        <div class="block-label">01 · Contexte de la compétence &amp; situation professionnelle</div>
+        <p class="prose">
+          Dans le cadre de la <strong>SAÉ 3.02</strong>, réalisée en binôme avec Ayoub Kachouche,
+          nous devions concevoir et déployer une <strong>architecture client/serveur distribuée</strong>
+          sur deux machines virtuelles <strong>Debian 12</strong> distinctes (<code>vm_serveur</code>
+          sans interface graphique et <code>vm_client</code> avec bureau graphique). Le serveur
+          héberge le démon Python TCP sur le port <strong>5555</strong> et l'unique base SQLite3,
+          tandis que la machine cliente exécute la console opérateur PyQt6. J'ai pris en charge
+          la configuration réseau et système des deux VM, l'automatisation du déploiement via des
+          scripts Bash (<code>install.sh</code>) et la coordination technique de l'équipe.
+        </p>
+
+        <div class="block-label">02 · Apprentissages critiques (AC) ciblés</div>
+        <ul class="ac">
+          <li>
+            <span class="box"></span>
+            <span>
+              <b>AC21.06 | Travailler en équipe pour développer ses compétences professionnelles</b>
+              <span class="ac-detail">
+                Inscription dans l'AC : répartition claire des modules entre binômes (architecture
+                réseau/sockets/threads/VMs pour ma part ; maquettage UI et structure initiale pour
+                mon coéquipier), suivi hebdomadaire formalisé par des comptes rendus et un espace
+                Notion partagé, puis intégration continue sur GitHub pour livrer une solution
+                cohérente et documentée.
+              </span>
+            </span>
+          </li>
+        </ul>
+
+        <div class="block-label">03 · Description réflexive de l'activité</div>
+        <div class="reflexion">
+          <p>
+            <strong>Démarche et réalisations :</strong> Dès le lancement du projet en septembre 2026,
+            j'ai mis en place un espace collaboratif sur <strong>Notion</strong> (tâches, jalons,
+            diagramme de Gantt) et rédigé avec mon binôme des comptes rendus bi-hebdomadaires. Sur le
+            plan technique, j'ai configuré les deux VM Debian 12 (passage temporaire en mode NAT pour
+            l'installation des paquets, puis communication inter-VM sur le port TCP 5555) et écrit
+            deux scripts d'installation autonomes (<code>vm_serveur/install.sh</code> et
+            <code>vm_client/install.sh</code>) gérant aussi bien <code>sudo</code> que <code>su -</code>.
+          </p>
+          <p>
+            <strong>Difficultés rencontrées et solutions :</strong> Lors du déploiement sur Debian 12
+            minimal, nous avons rencontré trois blocages majeurs : l'absence de <code>sudo</code> par
+            défaut, des plantages graphiques de PyQt6/QtWebEngine sous Wayland/XCB, et des conflits
+            d'exécution lorsque l'interface graphique était lancée en <code>root</code>. J'ai résolu
+            ces problèmes en installant explicitement les bibliothèques XCB (<code>libxcb-cursor0</code>,
+            <code>libxkbcommon-x11-0</code>), en forçant les variables d'environnement
+            <code>QT_QPA_PLATFORM=xcb</code> et <code>QTWEBENGINE_CHROMIUM_FLAGS="--disable-gpu --no-sandbox"</code>
+            dans le script, et en empêchant l'exécution graphique en <code>root</code>.
+          </p>
+          <p>
+            <strong>Ce que j'ai appris :</strong> Un code fonctionnel sur un poste de développement
+            Windows ne suffit pas en contexte R&amp;T : l'industrialisation du déploiement sur Linux,
+            la gestion fine des droits utilisateurs et la rédaction d'une documentation d'exploitation
+            claire sont indispensables au travail en équipe.
+          </p>
+        </div>
+
+        <div class="block-label">04 · Liste des traces et des preuves (vérifiables)</div>
+        <div class="proofs">
+          <div class="proof">
+            <div class="src">Script de déploiement · vm_client/install.sh</div>
+            <h4>Automatisation de l'installation système et résolution des conflits Qt/XCB</h4>
+            <p>Script Bash vérifiant les privilèges (<code>EUID</code> / <code>sudo</code>), installant les dépendances Debian 12, générant dynamiquement <code>config.py</code> avec l'IP du serveur et configurant l'environnement X11/XCB.</p>
+            <div class="code-block">
+              <div class="code-head"><span>Fichier : <b>SAE_3.02_deploiement/vm_client/install.sh</b></span><span>Bash · Debian 12</span></div>
+              <pre class="code-proof">"${APT[@]}" update
+"${APT[@]}" install -y python3 python3-pyqt6 python3-pyqt6.qtwebengine \
+    libxcb-cursor0 libxkbcommon-x11-0 libxcb-xinerama0 libgl1-mesa-dri
+
+cat &gt; "$ROOT/config.py" &lt;&lt;EOF
+SERVER_IP = "$SERVER_IP"
+SERVER_PORT = 5555
+EOF
+
+unset QT_PLUGIN_PATH QT_QPA_PLATFORM_PLUGIN_PATH
+export QTWEBENGINE_CHROMIUM_FLAGS="--disable-gpu --no-sandbox"
+QT_QPA_PLATFORM=xcb exec python3 client.py</pre>
+            </div>
+          </div>
+
+          <div class="proof">
+            <div class="src">Suivi collaboratif · Comptes rendus hebdomadaires (CR1 &amp; CR4)</div>
+            <h4>Planification Notion, répartition des tâches et résolution d'incidents VM</h4>
+            <div class="doc-excerpt">
+              <div class="doc-ref">Extrait validé · Compte-rendu du 7 au 18 Septembre &amp; Compte-rendu 4 (Octobre 2026)</div>
+              « Lundi 14/09 : Amaury a créé un projet sur Notion permettant de créer des tâches, des échéances, des documents… Semaine du 19 au 23 Octobre : Configuration temporaire du mode NAT pour télécharger les dépendances, résolution des erreurs d'affichage liées à Qt et des conflits liés à l'utilisateur root. »
+            </div>
+            <div class="proof-links">
+              <a class="proof-link" href="https://github.com/Amaurykbl" target="_blank" rel="noopener">⎘ Dépôt GitHub (Amaurykbl)</a>
+              <a class="proof-link" href="projets.html#ctos">→ Voir l'architecture complète SAÉ 3.02</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- ============ UE2 NIVEAU 2 — Connecter ============ -->
+    <article class="fiche reveal" id="ue2-n2">
+      <div class="fiche-head">
+        <div class="fiche-num">02</div>
+        <div class="fiche-titles">
+          <div class="verb">Compétence · UE2 · Niveau 2</div>
+          <h3>Connecter les entreprises et les usagers</h3>
+        </div>
+        <div class="niveau">Niveau 2<br>En cours · SAÉ 3.02</div>
+      </div>
+      <div class="fiche-body">
+
+        <div class="block-label">01 · Contexte de la compétence &amp; situation professionnelle</div>
+        <p class="prose">
+          Au démarrage de la <strong>SAÉ 3.02</strong>, le sujet initial présentait un concept ouvert :
+          modéliser le système <strong>ctOS</strong> capable d'interconnecter un centre d'appel
+          d'urgence, des ambulances et des carrefours connectés afin de fluidifier l'acheminement
+          des secours. Avant d'écrire la moindre ligne de code, il était nécessaire de
+          <strong>dialoguer avec l'enseignant commanditaire</strong> pour lever les ambiguïtés
+          fonctionnelles et techniques, puis de formaliser un <strong>Cahier des Charges (CdC)</strong>
+          réaliste et testable.
+        </p>
+
+        <div class="block-label">02 · Apprentissages critiques (AC) ciblés</div>
+        <ul class="ac">
+          <li>
+            <span class="box"></span>
+            <span>
+              <b>AC22.05 | Capacité à questionner un cahier des charges RT</b>
+              <span class="ac-detail">
+                Inscription dans l'AC : analyse critique du besoin initial pour distinguer une
+                « maquette démonstrative » d'une simulation urbaine complète, interrogation directe
+                du commanditaire sur les contraintes d'architecture (imposition d'une base de données
+                relationnelle à 2-3 tables, interdiction de Pygame au profit d'une bibliothèque GUI
+                événementielle, impact paramétrable de la densité de trafic), et hiérarchisation des
+                exigences par méthode MoSCoW.
+              </span>
+            </span>
+          </li>
+        </ul>
+
+        <div class="block-label">03 · Description réflexive de l'activité</div>
+        <div class="reflexion">
+          <p>
+            <strong>Démarche et méthodologie :</strong> Plutôt que de partir immédiatement sur une
+            simulation complexe impossible à finaliser dans le temps imparti, j'ai préparé dès la
+            séance du 10 septembre une liste de questions précises adressées à l'enseignant pour
+            cadrer le périmètre exact du livrable : rendu 2D ou 3D, périmètre d'une maquette versus
+            simulation globale, et structure minimale de la base de données. Nous avons ensuite
+            construit le Cahier des Charges en classant chaque fonctionnalité selon la matrice
+            <strong>MoSCoW</strong> (<em>Must have, Should have, Could have</em>) avec une estimation
+            de charge (46 h par étudiant).
+          </p>
+          <p>
+            <strong>Difficultés rencontrées et compromis techniques :</strong> Le cahier des charges
+            initial mentionnait un géocodage automatique des adresses d'incidents et une gestion multi-carrefours.
+            En confrontant ces ambitions au planning réel (emplois du temps décalés entre binômes et
+            priorité donnée à la fiabilité réseau TCP/SQLite), nous avons fait le choix assumé et
+            documenté dans le <code>README.md</code> de fixer les coordonnées GPS de démonstration sur un
+            carrefour cible tout en garantissant une chaîne temps réel irréprochable entre la console
+            opérateur, le véhicule et le carrefour.
+          </p>
+          <p>
+            <strong>Ce que j'ai appris :</strong> Questionner un cahier des charges permet d'éviter
+            l'effet tunnel et de négocier un périmètre technique cohérent avec les contraintes
+            réseaux et calendaires du projet.
+          </p>
+        </div>
+
+        <div class="block-label">04 · Liste des traces et des preuves (vérifiables)</div>
+        <div class="proofs">
+          <div class="proof">
+            <div class="src">Phase d'audit · Compte-rendu des 7 au 18 Septembre (Jeudi 10/09)</div>
+            <h4>Questionnement formalisé auprès du commanditaire</h4>
+            <div class="doc-excerpt">
+              <div class="doc-ref">Extrait validé · Questions posées par Amaury Koebel le 10/09/2026</div>
+              « 1. Le projet doit être graphique ? → Oui 2D ou 3D, on doit voir le carrefour et le véhicule d'urgence.<br>
+              2. Quel est le livrable final ? → La maquette est moins complète que la simulation, elle montre de quoi est capable l'application (choix du carrefour, nombre de véhicules).<br>
+              3. La base de données est obligatoire ? → Oui, avec 2 ou 3 tables minimum. »
+            </div>
+          </div>
+
+          <div class="proof">
+            <div class="src">Livrable contractuel · Cahier des Charges (CdC) &amp; README.md</div>
+            <h4>Spécification de l'architecture client/serveur, priorisation MoSCoW et périmètre</h4>
+            <div class="doc-excerpt">
+              <div class="doc-ref">Extrait validé · Cahier des Charges (pp. 2–3) &amp; README.md (Limites documentées)</div>
+              « Architecture Client-Serveur : Serveur Python permanent gérant SQLite3 et centralisant la logique ; Clients PyQt6 communiquant via messages JSON sur Socket TCP. Priorités Must Have : Interface PyQt6 (10h), Serveur ctOS &amp; Sockets/JSON (10h), Centre d'appel (6h), Système embarqué véhicule (5h). »
+            </div>
+            <div class="proof-links">
+              <a class="proof-link" href="https://github.com/Amaurykbl" target="_blank" rel="noopener">⎘ Voir les documents sur GitHub</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- ============ UE3 NIVEAU 2 — Créer ============ -->
+    <article class="fiche reveal" id="ue3-n2">
+      <div class="fiche-head">
+        <div class="fiche-num">03</div>
+        <div class="fiche-titles">
+          <div class="verb">Compétence · UE3 · Niveau 2</div>
+          <h3>Créer des outils et applications informatiques pour les R&amp;T</h3>
+        </div>
+        <div class="niveau">Niveau 2<br>En cours · SAÉ 3.02</div>
+      </div>
+      <div class="fiche-body">
+
+        <div class="block-label">01 · Contexte de la compétence &amp; situation professionnelle</div>
+        <p class="prose">
+          Au cœur de la <strong>SAÉ 3.02</strong>, j'ai conçu et développé l'architecture logicielle
+          distribuée de <strong>ctOS</strong> en Python : un serveur TCP multithread
+          (<code>ServeurCTOS</code>) couplé à une couche d'accès aux données SQLite3
+          (<code>GestionBDD</code>) sur la VM serveur, dialoguant via un protocole applicatif JSON
+          avec une interface cliente <strong>PyQt6</strong> (<code>MainClient</code>,
+          <code>MainVehicule</code> avec carte web <strong>Leaflet / OpenStreetMap</strong> embarquée
+          dans <code>QWebEngineView</code>, et simulation 2D du carrefour).
+        </p>
+
+        <div class="block-label">02 · Apprentissages critiques (AC) ciblés</div>
+        <ul class="ac">
+          <li>
+            <span class="box"></span>
+            <span>
+              <b>AC23.02 | Développer une application à partir d’un cahier des charges donné, pour le Web ou les périphériques mobiles</b>
+              <span class="ac-detail">
+                Inscription dans l'AC : développement de l'interface embarquée du véhicule d'urgence
+                (<code>InterfaceVehicule</code> / <code>MainVehicule</code>) intégrant une carte web
+                interactive Leaflet/OpenStreetMap via <code>QWebEngineView</code> avec pont Python-JavaScript
+                (<code>page().runJavaScript()</code>) pour animer le déplacement GPS en temps réel,
+                ainsi que la scène graphique 2D du carrefour connecté respectant toutes les exigences du CdC.
+              </span>
+            </span>
+          </li>
+          <li>
+            <span class="box"></span>
+            <span>
+              <b>AC23.03 | Utiliser un protocole réseau pour programmer une application client/serveur</b>
+              <span class="ac-detail">
+                Inscription dans l'AC : conception d'un protocole applicatif orienté messages JSON
+                délimités par saut de ligne (<code>\n</code>) sur sockets TCP (port 5555). Côté serveur,
+                gestion concurrente des clients par threads démons et diffusion push (<code>broadcast</code>)
+                des événements <code>GO_VEHICULE</code>, <code>URGENCE</code> et <code>BDD_UPDATED</code> ;
+                côté client, exécution réseau asynchrone dans un <code>QThread</code> (<code>ClientReseau</code>)
+                avec reconnexion automatique et signaux <code>pyqtSignal</code>.
+              </span>
+            </span>
+          </li>
+          <li>
+            <span class="box"></span>
+            <span>
+              <b>AC23.04 | Installer, administrer un système de gestion de données</b>
+              <span class="ac-detail">
+                Inscription dans l'AC : déploiement et administration de la base relationnelle SQLite3
+                (<code>ctos_database.db</code>) exclusivement sur la VM serveur, composée de deux tables
+                liées par clé étrangère (<code>incidents</code> et <code>interventions</code>), activation
+                de l'intégrité référentielle (<code>PRAGMA foreign_keys = ON</code>), gestion des accès
+                concurrents (<code>timeout=10</code>) et administration complète à distance depuis un
+                onglet dédié de la console opérateur.
+              </span>
+            </span>
+          </li>
+          <li>
+            <span class="box"></span>
+            <span>
+              <b>AC23.05 | Accéder à un ensemble de données depuis une application et/ou un site web</b>
+              <span class="ac-detail">
+                Inscription dans l'AC : encapsulation des requêtes SQL paramétrées dans <code>GestionBDD</code>
+                (création, lecture triée, validation transactionnelle avec horodatage dans
+                <code>interventions</code>, jointure <code>LEFT JOIN</code> avec <code>COALESCE</code>,
+                modification et suppression en cascade) exposées aux interfaces clientes via les commandes
+                JSON du protocole TCP (<code>INCIDENT_CREATE</code>, <code>INCIDENT_LIST</code>,
+                <code>INCIDENT_DECIDE</code>, <code>INTERVENTION_LIST</code>), complétées par le chargement
+                dynamique des tuiles cartographiques web OpenStreetMap.
+              </span>
+            </span>
+          </li>
+        </ul>
+
+        <div class="block-label">03 · Description réflexive de l'activité</div>
+        <div class="reflexion">
+          <p>
+            <strong>Démarche et architecture logicielle :</strong> J'ai structuré l'application selon
+            une séparation stricte des responsabilités : la VM cliente ne possède aucun accès direct
+            au fichier <code>.db</code> et doit obligatoirement passer par le protocole TCP JSON.
+            Pour éviter tout gel de l'interface graphique PyQt6 lors des échanges réseau, j'ai isolé
+            la boucle de réception <code>recv(4096)</code> dans un <code>QThread</code> dédié qui
+            émet des signaux typés vers la fenêtre principale.
+          </p>
+          <p>
+            <strong>Difficultés techniques rencontrées et résolution :</strong>
+            <br>1. <em>Fragmentation et collage des trames TCP :</em> En TCP, plusieurs messages JSON
+            peuvent arriver groupés dans un même <code>recv()</code> ou coupés en deux. J'ai résolu ce
+            problème en implémentant un tampon de reconstruction (<code>buffer</code>) découpant
+            chaque trame sur le délimiteur <code>\n</code> des deux côtés.
+            <br>2. <em>Concurrence d'accès SQLite :</em> Lorsque plusieurs threads clients écrivent
+            simultanément, SQLite peut lever une erreur <code>database is locked</code>. J'ai configuré
+            un <code>timeout=10</code> sur les connexions, protégé la liste des sockets actifs par un
+            verrou <code>threading.Lock()</code> et utilisé des transactions contextuelles (<code>with</code>).
+            <br>3. <em>Rendu WebEngine sous Linux :</em> L'injection HTML locale de Leaflet bloquait
+            les tuiles distantes OpenStreetMap ; j'ai activé l'attribut
+            <code>LocalContentCanAccessRemoteUrls</code> sur <code>QWebEngineSettings</code>.
+          </p>
+          <p>
+            <strong>Ce que j'ai appris :</strong> Ce projet m'a fait passer d'une programmation Python
+            monolithique à une véritable architecture répartie événementielle, où la gestion des
+            threads, de l'état réseau et de la cohérence transactionnelle des données est centrale.
+          </p>
+        </div>
+
+        <div class="block-label">04 · Liste des traces et des preuves (vérifiables)</div>
+        <div class="proofs">
+          <div class="proof">
+            <div class="src">Code Python sourcé · vm_serveur/reseau/serveur.py (AC23.03)</div>
+            <h4>Serveur TCP multithread, découpage de trames JSON et diffusion push d'urgence</h4>
+            <p>Extrait de la classe <code>ServeurCTOS</code> montrant la réception bufferisée par saut de ligne et le broadcast temps réel lors de la validation d'un incident.</p>
+            <div class="code-block">
+              <div class="code-head"><span>Fichier : <b>vm_serveur/reseau/serveur.py</b></span><span>Python 3 · socket / threading / json</span></div>
+              <pre class="code-proof">def _handle_client(self, conn):
+    """Boucle de réception exécutée dans un thread dédié pour un client donné."""
+    buffer = ""
+    try:
+        with conn:
+            while self.running.is_set():
+                data = conn.recv(4096)
+                if not data:
+                    break
+                buffer += data.decode("utf-8")
+                # Découpe chaque message JSON complet délimité par '\n'
+                while "\n" in buffer:
+                    raw, buffer = buffer.split("\n", 1)
+                    if raw.strip():
+                        self._process(conn, json.loads(raw))
+    finally:
+        with self.lock:
+            self.clients.discard(conn)</pre>
+            </div>
+          </div>
+
+          <div class="proof">
+            <div class="src">Code Python sourcé · vm_serveur/bdd/gestion_bdd.py (AC23.04 &amp; AC23.05)</div>
+            <h4>Administration SQLite3, intégrité référentielle et requête relationnelle JOIN</h4>
+            <p>Extrait de <code>GestionBDD</code> illustrant l'activation des clés étrangères et la récupération jointe de l'historique des interventions.</p>
+            <div class="code-block">
+              <div class="code-head"><span>Fichier : <b>vm_serveur/bdd/gestion_bdd.py</b></span><span>Python 3 · sqlite3</span></div>
+              <pre class="code-proof">@staticmethod
+def lister_interventions():
+    """Récupère l'historique des interventions enrichi avec les infos d'incident."""
+    with GestionBDD._connexion() as conn:
+        rows = conn.execute("""
+            SELECT i.id, i.id_incident, i.unite_envoyee, i.heure,
+                   COALESCE(x.type_incident, 'Incident supprimé') AS type_incident,
+                   COALESCE(x.lieu, '') AS lieu
+            FROM interventions i
+            LEFT JOIN incidents x ON x.id = i.id_incident
+            ORDER BY i.id DESC
+        """).fetchall()
+        return [dict(row) for row in rows]</pre>
+            </div>
+          </div>
+
+          <div class="proof">
+            <div class="src">Code Python sourcé · vm_client/reseau/client.py &amp; ui/interface_vehicule.py (AC23.02 &amp; AC23.03)</div>
+            <h4>Thread réseau asynchrone QThread et carte web Leaflet embarquée</h4>
+            <div class="code-block">
+              <div class="code-head"><span>Fichier : <b>vm_client/reseau/client.py</b></span><span>Python 3 · PyQt6 QThread</span></div>
+              <pre class="code-proof">message = json.loads(raw)
+# Distingue les événements push serveur ('event') des réponses CRUD
+if "event" in message:
+    self.event.emit(message)
+else:
+    self.response.emit(message)</pre>
+            </div>
+          </div>
+
+          <div class="proof">
+            <div class="src">Capture d'écran de recette · Console opérateur PyQt6 en fonctionnement</div>
+            <h4>Administration distante de la base SQLite3 depuis la VM cliente (AC23.04 &amp; AC23.05)</h4>
+            <p>Console opérateur ctOS (<code>MainClient</code>) affichant l'onglet <em>Base de données</em> : consultation, modification et suppression à distance des enregistrements de la table <code>incidents</code> hébergée sur la <code>vm_serveur</code> via le protocole TCP/JSON.</p>
+            <div class="shots" style="margin-top:12px">
+              <figure>
+                <img src="capture-ctos.png" alt="Console opérateur PyQt6 ctOS — onglet Base de données distantes">
+                <figcaption>Recette SAÉ 3.02 — Console opérateur ctOS : administration distante de la base SQLite3 (tables incidents et interventions)</figcaption>
+              </figure>
+            </div>
+            <div class="proof-links">
+              <a class="proof-link" href="https://github.com/Amaurykbl" target="_blank" rel="noopener">⎘ Code source sur GitHub (Amaurykbl)</a>
+              <a class="proof-link" href="projets.html#ctos">→ Fiche projet complète SAÉ 3.02</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <div class="section-divider reveal">
+      <h3>Niveau 1 (2025–2026) — Acquis de 1<sup>re</sup> année validés</h3>
+      <span>SAÉ Réseau · SAÉ 2.02 · SAÉ 2.03</span>
+    </div>
+
+    <!-- ============ UE1 NIVEAU 1 — Administrer ============ -->
+    <article class="fiche reveal">
+      <div class="fiche-head">
+        <div class="fiche-num">01</div>
+        <div class="fiche-titles">
+          <div class="verb">Compétence · UE1 · Niveau 1</div>
+          <h3>Administrer les réseaux et l'Internet</h3>
+        </div>
+        <div class="niveau">Niveau 1<br>Attestée · SAÉ réseau</div>
+      </div>
+      <div class="fiche-body">
+
+        <div class="block-label">Situation professionnelle</div>
+        <p class="prose">
+          Concevoir et administrer en équipe l'<strong>infrastructure d'un réseau local
+          d'entreprise</strong> : équipements <strong>Cisco Catalyst</strong> (commutateurs et
+          routeur), segmentation en <strong>VLAN</strong>, <strong>routage inter-VLAN</strong>
+          (« router-on-a-stick »), services réseau (<strong>DHCP, NAT, SPAN</strong>) et services
+          applicatifs hébergés sous <strong>Debian 12</strong>, le tout documenté par un schéma
+          d'architecture.
+        </p>
+
+        <div class="block-label">Apprentissages critiques</div>
+        <ul class="ac">
+          <li><span class="box"></span><span><b>AC0111</b> — Maîtriser les lois fondamentales de l'électricité afin d'intervenir sur des équipements R&amp;T (câblage et raccordement physique des commutateurs et des postes).</span></li>
+          <li><span class="box"></span><span><b>AC0112</b> — Comprendre l'architecture des systèmes numériques et le codage de l'information (plan d'adressage IP, masques de sous-réseau, binaire / hexadécimal).</span></li>
+          <li><span class="box"></span><span><b>AC0113</b> — Configurer les fonctions de base du réseau local (VLAN, ports access/trunk, routage inter-VLAN, DHCP, NAT, port mirroring SPAN).</span></li>
+          <li><span class="box"></span><span><b>AC0114</b> — Maîtriser les rôles et principes des systèmes d'exploitation pour les configurer et les administrer (services sous Debian&nbsp;12 : Apache, FTP/vsftpd, journalisation rsyslog, synchronisation NTP, pare-feu iptables).</span></li>
+          <li><span class="box"></span><span><b>AC0115</b> — Identifier les dysfonctionnements du réseau local (diagnostic par commandes <i>show</i> / <i>ping</i>, dépannage VLAN, STP et routage).</span></li>
+          <li><span class="box"></span><span><b>AC0116</b> — Installer un poste client (configuration et raccordement des postes, attribution DHCP, tests de connectivité de bout en bout).</span></li>
+        </ul>
+
+        <div class="block-label">Preuves</div>
+        <div class="proofs">
+          <div class="proof">
+            <div class="src">Réalisation · SAÉ réseau</div>
+            <h4>Maquette Cisco multi-services &amp; serveur Debian 12</h4>
+            <p>Configuration des VLAN, du routage inter-VLAN, du DHCP, du NAT et du SPAN sur équipements Catalyst, puis services applicatifs (Apache, vsftpd, rsyslog, NTP) et pare-feu iptables sous Debian 12.</p>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- ============ UE2 NIVEAU 1 — Connecter ============ -->
+    <article class="fiche reveal">
+      <div class="fiche-head">
+        <div class="fiche-num">02</div>
+        <div class="fiche-titles">
+          <div class="verb">Compétence · UE2 · Niveau 1</div>
+          <h3>Connecter les entreprises et les usagers</h3>
+        </div>
+        <div class="niveau">Niveau 1<br>Attestée · SAÉ 2.02</div>
+      </div>
+      <div class="fiche-body">
+
+        <div class="block-label">Situation professionnelle</div>
+        <p class="prose">
+          Déployer un <strong>accès sans fil</strong> et un <strong>système de communication</strong> :
+          réalisation d'une <strong>webradio embarquée</strong> sur <strong>ESP32</strong>
+          (Adafruit HUZZAH32) équipée du codec audio <strong>VS1053</strong>, qui se connecte au WiFi,
+          reçoit un <strong>flux audio en streaming sur IP</strong> et se pilote à distance par un
+          <strong>serveur web embarqué</strong> et des messages <strong>MQTT</strong>.
+        </p>
+
+        <div class="block-label">Apprentissages critiques</div>
+        <ul class="ac">
+          <li><span class="box"></span><span><b>AC0211</b> — Mesurer et analyser les signaux (chaîne audio numérique du flux radio, décodage assuré par le codec VS1053).</span></li>
+          <li><span class="box"></span><span><b>AC0212</b> — Caractériser des systèmes de transmission élémentaires et leur modélisation (chaîne de transmission : liaison sans fil WiFi → flux audio transporté sur IP).</span></li>
+          <li><span class="box"></span><span><b>AC0213</b> — Déployer des supports de transmission (mise en place de la liaison WiFi via WiFiManager et connexion de la carte au réseau).</span></li>
+          <li><span class="box"></span><span><b>AC0214</b> — Connecter les systèmes de ToIP (découverte de la téléphonie sur IP — volet téléphonie de la SAÉ réseau).</span></li>
+          <li><span class="box"></span><span><b>AC0215</b> — Communiquer avec un client ou un collaborateur, y compris en anglais (travail en binôme, documentation du projet, présentation orale, veille en anglais sur les technologies sans fil).</span></li>
+        </ul>
+
+        <div class="block-label">Preuves</div>
+        <div class="proofs">
+          <div class="proof">
+            <div class="src">Réalisation · SAÉ 2.02</div>
+            <h4>Webradio WiFi ESP32 + VS1053</h4>
+            <p>Code Arduino (C++) : connexion WiFi (WiFiManager), réception et lecture du flux audio en streaming, contrôle du volume / de la tonalité, serveur web embarqué et commande à distance par MQTT.</p>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- ============ UE3 NIVEAU 1 — Créer ============ -->
+    <article class="fiche reveal">
+      <div class="fiche-head">
+        <div class="fiche-num">03</div>
+        <div class="fiche-titles">
+          <div class="verb">Compétence · UE3 · Niveau 1</div>
+          <h3>Créer des outils et applications informatiques pour les R&amp;T</h3>
+        </div>
+        <div class="niveau">Niveau 1<br>Attestée · SAÉ 2.03</div>
+      </div>
+      <div class="fiche-body">
+
+        <div class="block-label">Situation professionnelle</div>
+        <p class="prose">
+          Concevoir et déployer en équipe une <strong>application web de gestion d'une
+          ludothèque</strong> (Django, Python, SQLite) : consultation d'un catalogue,
+          gestion de six types de données, saisie d'usagers et d'avis notés, manipulation
+          des données via une interface web. Travail collaboratif avec un dépôt Git partagé.
+        </p>
+
+        <div class="block-label">Apprentissages critiques</div>
+        <ul class="ac">
+          <li><span class="box"></span><span><b>AC0311</b> — Utiliser un système informatique et ses outils (environnement de développement, Git, base SQLite).</span></li>
+          <li><span class="box"></span><span><b>AC0312</b> — Lire, exécuter, corriger et modifier un programme (intégration dans le code existant de l'équipe).</span></li>
+          <li><span class="box"></span><span><b>AC0313</b> — Traduire un algorithme dans un langage et pour un environnement donné (moyennes, tri des avis).</span></li>
+          <li><span class="box"></span><span><b>AC0314</b> — Connaître l'architecture et les technologies d'un site Web (modèle MVT de Django, gabarits HTML).</span></li>
+          <li><span class="box"></span><span><b>AC0315</b> — Choisir les mécanismes de gestion de données adaptés (ORM, agrégations, import de fichier).</span></li>
+          <li><span class="box"></span><span><b>AC0316</b> — S'intégrer dans un environnement propice au développement et au travail collaboratif.</span></li>
+        </ul>
+
+        <div class="block-label">Preuves</div>
+        <div class="proofs">
+          <div class="proof">
+            <div class="src">Réalisation · SAÉ 2.03</div>
+            <h4>Statistiques des avis + import CSV</h4>
+            <p>Moyenne des notes par type de joueur, mise en avant du meilleur et du pire commentaire, import de jeux par fichier avec création automatique de l'auteur. Voir <a href="projets.html#ludotheque">la page Projets</a>.</p>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="colophon">Dossier de compétences · Amaury Koebel · BUT Réseaux &amp; Télécommunications · 2025–2027</div>
+  </div>
+</footer>
+</body>
+</html>
